@@ -61,7 +61,7 @@ Button remaps are done by MouseR on the Mac, not stored on the mouse. They only 
 
 ## Download
 
-**There's no ready-to-download app yet: for now you have to build MouseR yourself.**
+**Installation**
 
 ```sh
 xcode-select --install   # skip if you already have Xcode or the Command Line Tools
