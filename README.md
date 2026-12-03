@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="/Resources/AppIcon.icns" alt="MouseR icon" width="520">
+  <img src="/Resources/AppIcon.png" alt="MouseR icon" width="520">
 </p>
 
 <p align="center">
