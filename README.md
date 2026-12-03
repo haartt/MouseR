@@ -1,6 +1,15 @@
 <p align="center">
-  <img src="/screenshots/AppIcon.png" alt="MouseR icon" width="520">
+  <img src="/screenshots/AppIcon.png" alt="MouseR icon" width="128">
 </p>
+
+<h1 align="center">LaunchOSorter</h1>
+
+<p align="center">
+  A lightweight, native macOS app with a clean GUI to customize your Razer mouse. Adjust LED lighting, DPI settings, and button mapping.
+  <b>LaunchOS</b> launcher.<br>
+  Sort, folders, hidden apps and snapshots. SwiftUI + SQLite, no dependencies.
+</p>
+
 
 <p align="center">
   <img src="/screenshots/1st.png" alt="MouseR main window 1" width="520">
