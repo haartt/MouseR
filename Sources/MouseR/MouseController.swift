@@ -243,8 +243,14 @@ final class MouseController: ObservableObject {
         UserDefaults.standard.set(["effect": s.effect.rawValue, "rgb": [Int(c.r), Int(c.g), Int(c.b)]], forKey: lightKey(zone))
     }
 
+    /// LEDs have no color profile: the picked RGB values are sent as they are.
+    /// Converting to sRGB would color-manage them: the wheel's pure red (Generic RGB) becomes 255/38/0, which the LED shows as orange.
     private func rgb(_ c: Color) -> RGB {
-        let n = NSColor(c).usingColorSpace(.sRGB) ?? .white
-        return RGB(r: UInt8(n.redComponent * 255), g: UInt8(n.greenComponent * 255), b: UInt8(n.blueComponent * 255))
+        var n = NSColor(c)
+        if n.type != .componentBased || n.colorSpace.colorSpaceModel != .rgb {
+            n = n.usingColorSpace(.sRGB) ?? .white // gray, catalog or pattern colors: convert only when there's no RGB to read
+        }
+        func byte(_ v: CGFloat) -> UInt8 { UInt8((min(max(v, 0), 1) * 255).rounded()) }
+        return RGB(r: byte(n.redComponent), g: byte(n.greenComponent), b: byte(n.blueComponent))
     }
 }

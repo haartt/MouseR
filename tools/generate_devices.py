@@ -10,6 +10,13 @@ import json, sys
 
 TESTED = {0x008C}  # verified on real hardware
 
+# Effects openrazer's daemon doesn't expose but librazermacos (razer-macos driver) sends with the same
+# family/TID/LED that this table already uses for the zone's other effects. (pid, zone) -> {effect: (family, tid, led)}
+EXTRA_EFFECTS = {
+    (0x0099, "logo"): {"off": ("extended", 0x1F, 0x04)},    # Basilisk V3
+    (0x0099, "scroll"): {"off": ("extended", 0x1F, 0x01)},  # Basilisk V3
+}
+
 drv = json.load(open(sys.argv[1]))
 daemon = json.load(open(sys.argv[2]))
 H = drv["handlers"]
@@ -177,6 +184,9 @@ for d in sorted(daemon, key=lambda x: x["name"].lower()):
                 skipped.append((title, f"{zcase} {ecase}", "special command"))
                 continue
             effects.append(f".{ecase}: .init(family: .{fam}, tid: {hexb(tid)}, led: {hexb(led)})")
+        for ecase, (fam, tid, led) in EXTRA_EFFECTS.get((pid, zcase), {}).items():
+            if not any(e.startswith(f".{ecase}:") for e in effects):
+                effects.insert(0, f".{ecase}: .init(family: .{fam}, tid: {hexb(tid)}, led: {hexb(led)})")
         bright = "nil"
         if bright_method in m:
             wh = "razer_attr_write_matrix_brightness" if zcase == "matrix" else "razer_attr_write_led_brightness"
