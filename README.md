@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="AppIcon.icns" alt="MouseR icon" width="520">
+  <img src="/Resources/AppIcon.icns" alt="MouseR icon" width="520">
 </p>
 
 <p align="center">
-  <img src="1st.png" alt="MouseR main window" width="520">
+  <img src="/screenshots/1st.png" alt="MouseR main window 1" width="520">
 </p>
 
 <p align="center">
-  <img src="2nd.png" alt="MouseR main window" width="520">
+  <img src="/screenshots/2nd.png" alt="MouseR main window 2" width="520">
 </p>
 
 <p align="center"><b>Native macOS settings app for Razer mice.</b></p>
