@@ -56,9 +56,9 @@ The window refreshes live: pressing the mouse's own DPI button updates the activ
 
 Button remaps are done by MouseR on the Mac, not stored on the mouse. They only work while MouseR is running.
 
-## Download
+## Download, build and install
 
-**Installation**
+**Download and build**
 
 ```sh
 xcode-select --install   # skip if you already have Xcode or the Command Line Tools
