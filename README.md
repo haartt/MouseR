@@ -2,7 +2,7 @@
   <img src="/screenshots/AppIcon.png" alt="MouseR icon" width="128">
 </p>
 
-<h1 align="center">Mouse**R**</h1>
+<h1 align="center">MouseR</h1>
 
 <p align="center">
   A lightweight, native macOS app with a clean GUI to customize your Razer mouse. Adjust LED lighting, DPI settings, and button mapping.
