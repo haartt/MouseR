@@ -19,8 +19,6 @@
   <img src="/screenshots/2nd.png" alt="MouseR main window 2" width="520">
 </p>
 
-<p align="center"><b>Native macOS settings app for Razer mice.</b></p>
-
 Razer Synapse doesn't run on macOS. MouseR is a small SwiftUI app that sets your Razer mouse's DPI, polling rate and lighting, and remaps its buttons, all from one window.
 
 - **Hardware settings saved on the mouse.** DPI, DPI stages, polling rate and lighting are written to the mouse's onboard memory. They stay after unplugging or a reboot, or on another computer, even with MouseR closed.
